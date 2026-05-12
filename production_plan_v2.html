@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制作チーム プロダクションプラン v3 2026-2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #2a3550;
+    --accent1: #3b82f6;
+    --accent2: #10b981;
+    --accent3: #f59e0b;
+    --accent4: #ec4899;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --guide: #3b82f6;
+    --tour: #10b981;
+    --video: #f59e0b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.3rem;
+    color: var(--accent1);
+    letter-spacing: 0.05em;
+  }
+
+  .header p { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .badge {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .badge.updated { border-color: var(--accent2); color: var(--accent2); }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .tab {
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab.active { color: var(--accent1); border-bottom-color: var(--accent1); }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* SCHEDULE */
+  .timeline { overflow-x: auto; padding-bottom: 12px; }
+
+  .timeline-header {
+    display: grid;
+    grid-template-columns: 150px repeat(18, 78px);
+    gap: 2px;
+    margin-bottom: 4px;
+    min-width: 900px;
+  }
+
+  .th-cell {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 4px 2px;
+  }
+
+  .trow {
+    display: grid;
+    grid-template-columns: 150px repeat(18, 78px);
+    gap: 2px;
+    margin-bottom: 2px;
+    align-items: center;
+    min-width: 900px;
+  }
+
+  .trow-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+
+  .tcell { height: 32px; border-radius: 4px; background: var(--surface); }
+
+  .tcell.block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.58rem;
+    font-weight: 500;
+    padding: 0 4px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .guide-block  { background: #1e3a8a; color: #93c5fd; border-left: 2px solid var(--guide); }
+  .tour-block   { background: #064e3b; color: #6ee7b7; border-left: 2px solid var(--tour); }
+  .video-block  { background: #78350f; color: #fcd34d; border-left: 2px solid var(--video); }
+  .release-block{ background: #4c1d95; color: #c4b5fd; border-left: 2px solid #8b5cf6; }
+  .milestone    { background: #7f1d1d; color: #fca5a5; border-left: 2px solid #ef4444; font-weight: 700; }
+
+  .section-sep {
+    grid-column: 1 / -1;
+    height: 8px;
+  }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .legend-dot { width: 12px; height: 12px; border-radius: 2px; }
+
+  /* BUDGET */
+  .budget-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) { .budget-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .card h3 {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+    gap: 12px;
+  }
+
+  .budget-row:last-child { border-bottom: none; }
+  .budget-row .label { color: var(--text-muted); line-height: 1.4; flex: 1; }
+  .budget-row .amount { font-family: 'Space Mono', monospace; font-size: 0.78rem; white-space: nowrap; }
+
+  .amount.blue   { color: var(--accent1); }
+  .amount.green  { color: var(--accent2); }
+  .amount.yellow { color: var(--accent3); }
+  .amount.red    { color: var(--accent4); }
+  .amount.muted  { color: var(--text-muted); }
+
+  .total-card {
+    background: linear-gradient(135deg, #1e3a8a22, #0a0e1a);
+    border: 1px solid var(--accent1);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+
+  .total-card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .total-amount {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    color: var(--accent1);
+    font-weight: 700;
+  }
+
+  .total-amount span { font-size: 0.9rem; color: var(--text-muted); }
+  .total-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+
+  .budget-section-title {
+    font-size: 0.88rem;
+    color: var(--text);
+    font-weight: 700;
+    margin: 22px 0 12px;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent1);
+  }
+
+  .saving-tag {
+    display: inline-block;
+    background: #064e3b;
+    color: #6ee7b7;
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-family: 'Space Mono', monospace;
+    vertical-align: middle;
+  }
+
+  /* STAFF */
+  .staff-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-bottom: 20px;
+  }
+
+  .staff-table th {
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .staff-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .staff-table tr:last-child td { border-bottom: none; }
+  .staff-table tr:hover td { background: #ffffff06; }
+
+  .role-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  .rt-guide  { background: #1e3a8a; color: #93c5fd; }
+  .rt-tour   { background: #064e3b; color: #6ee7b7; }
+  .rt-video  { background: #78350f; color: #fcd34d; }
+
+  /* TEAMS */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 900px) { .team-grid { grid-template-columns: 1fr; } }
+
+  .team-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .team-card.guide::before { background: var(--guide); }
+  .team-card.tour::before  { background: var(--tour); }
+  .team-card.video::before { background: var(--video); }
+
+  .team-name { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .team-card.guide .team-name { color: #93c5fd; }
+  .team-card.tour  .team-name { color: #6ee7b7; }
+  .team-card.video .team-name { color: #fcd34d; }
+
+  .team-members { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 14px; }
+
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .task-item::before {
+    content: '▶';
+    font-size: 0.55rem;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .team-card.guide .task-item::before { color: var(--guide); }
+  .team-card.tour  .task-item::before { color: var(--tour); }
+  .team-card.video .task-item::before { color: var(--video); }
+
+  /* CHECKLIST */
+  .check-section { margin-bottom: 22px; }
+
+  .check-section h3 {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .check-item:hover { border-color: var(--accent1); }
+  .check-item input[type="checkbox"] { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; accent-color: var(--accent1); }
+  .check-item label { font-size: 0.82rem; cursor: pointer; line-height: 1.5; }
+  .check-item .sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+  .priority-high { border-left: 3px solid #ef4444; }
+  .priority-mid  { border-left: 3px solid var(--accent3); }
+  .priority-low  { border-left: 3px solid var(--border); }
+
+  /* KPI */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .kpi-label { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 8px; font-family: 'Space Mono', monospace; }
+  .kpi-value { font-family: 'Space Mono', monospace; font-size: 1.4rem; font-weight: 700; }
+  .kpi-unit  { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
+
+  .note-box {
+    background: #1a2236;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .note-box.warn   { border: 1px solid var(--accent3); color: #fcd34d; }
+  .note-box.info   { border: 1px solid var(--accent1); color: #93c5fd; }
+  .note-box.pink   { border: 1px solid var(--accent4); color: #f9a8d4; }
+  .note-box.green  { border: 1px solid var(--accent2); color: #6ee7b7; }
+  .note-box strong { display: block; margin-bottom: 6px; font-size: 0.85rem; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 768px) { .summary-grid { grid-template-columns: 1fr; } }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .summary-card h4 {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .summary-card .big {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .summary-card .sub-label { font-size: 0.72rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>PRODUCTION MASTER PLAN v3</h1>
+    <p>旅行コンテンツ制作チーム — 2026年5月〜2027年3月</p>
+  </div>
+  <div class="badges">
+    <div class="badge">6名 / 3チーム / 4エリア</div>
+    <div class="badge updated">✓ 正社員月給制</div>
+    <div class="badge updated">✓ 関西：社宅2室</div>
+    <div class="badge updated">✓ 道/長野：拠点共有</div>
+    <div class="badge updated">✓ 東京完全版 2段階制作</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPanel('schedule')">📅 スケジュール</button>
+  <button class="tab" onclick="showPanel('budget')">💰 予算試算</button>
+  <button class="tab" onclick="showPanel('staff')">👤 スタッフ構成</button>
+  <button class="tab" onclick="showPanel('teams')">👥 チーム役割</button>
+  <button class="tab" onclick="showPanel('checklist')">✅ 準備チェック</button>
+</div>
+
+<!-- ===== SCHEDULE ===== -->
+<div id="panel-schedule" class="panel active">
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">制作期間</div>
+      <div class="kpi-value" style="color:#3b82f6">11</div>
+      <div class="kpi-unit">ヶ月</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ガイドブック発行</div>
+      <div class="kpi-value" style="color:#10b981">4</div>
+      <div class="kpi-unit">版（累計リリース）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">販売目標（各ロケ）</div>
+      <div class="kpi-value" style="color:#f59e0b">1,000</div>
+      <div class="kpi-unit">冊 × 2エリア</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">動画投稿（概算）</div>
+      <div class="kpi-value" style="color:#ec4899">300+</div>
+      <div class="kpi-unit">本（縦型60s）</div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-header">
+      <div class="th-cell"></div>
+      <div class="th-cell">5月後半</div>
+      <div class="th-cell">6月</div>
+      <div class="th-cell">7月</div>
+      <div class="th-cell">8月</div>
+      <div class="th-cell">9月</div>
+      <div class="th-cell">10月前</div>
+      <div class="th-cell">10月後</div>
+      <div class="th-cell">11月前</div>
+      <div class="th-cell">11月中</div>
+      <div class="th-cell">12月前</div>
+      <div class="th-cell">12月後</div>
+      <div class="th-cell">27/1前</div>
+      <div class="th-cell">27/1中</div>
+      <div class="th-cell">27/1後</div>
+      <div class="th-cell">2月前</div>
+      <div class="th-cell">2月初旬</div>
+      <div class="th-cell">3月前</div>
+      <div class="th-cell">3月中〜</div>
+    </div>
+
+    <!-- GB -->
+    <div class="trow">
+      <div class="trow-label">📖 GB｜東京 調査①</div>
+      <div class="tcell block guide-block" style="grid-column:span 2">東京 現地調査 20日</div>
+      <div class="tcell block guide-block">写真選定・構成</div>
+      <div class="tcell block guide-block">販売準備</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">📖 GB｜東京 完全版準備①</div>
+      <div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block guide-block" style="background:#1a3a6b;border-left:2px solid #60a5fa">6月後半〜7月前半 残スポット撮影</div>
+      <div class="tcell block guide-block" style="background:#1a3a6b;border-left:2px solid #60a5fa">構成調整</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">📖 GB｜東京 完全版準備②</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block guide-block" style="background:#1a3a6b;border-left:2px solid #60a5fa">27/1後半〜2月 追加撮影&amp;最終調整</div>
+      <div class="tcell block guide-block" style="background:#1a3a6b;border-left:2px solid #60a5fa">入稿準備</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">📖 GB｜関西 調査</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block guide-block">関西 現地調査 20日</div>
+      <div class="tcell block guide-block">写真選定・構成</div>
+      <div class="tcell block guide-block">販売準備</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">📖 GB｜北海道10日</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block guide-block">北海道 現地10日</div>
+      <div class="tcell block guide-block">写真選定</div>
+      <div class="tcell block guide-block">構成作業</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">📖 GB｜長野10日</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block guide-block">長野 現地10日</div>
+      <div class="tcell block guide-block">写真選定・構成</div>
+      <div class="tcell block guide-block">販売準備</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+
+    <!-- Tour -->
+    <div class="trow"><div class="trow-label" style="color:#2a3550">　</div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div></div>
+
+    <div class="trow">
+      <div class="trow-label">🗺️ Tour｜東京</div>
+      <div class="tcell"></div>
+      <div class="tcell block tour-block">スポット選定</div>
+      <div class="tcell block tour-block">行程制作・宣伝</div>
+      <div class="tcell block tour-block">ツアー販売開始</div>
+      <div class="tcell block tour-block">継続販売</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">🗺️ Tour｜関西</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block tour-block">スポット選定</div>
+      <div class="tcell block tour-block">行程制作</div>
+      <div class="tcell block tour-block">ツアー販売</div>
+      <div class="tcell block tour-block">継続販売</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">🗺️ Tour｜北海道/長野</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block tour-block">行程制作</div>
+      <div class="tcell block tour-block">ツアー販売開始</div>
+      <div class="tcell block tour-block">継続販売</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+
+    <!-- Video -->
+    <div class="trow"><div class="trow-label" style="color:#2a3550">　</div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div></div>
+
+    <div class="trow">
+      <div class="trow-label">🎬 Video｜東京 毎日</div>
+      <div class="tcell block video-block" style="grid-column:span 6">東京動画 毎日投稿（5月後半〜10月初旬）</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">🎬 Video｜関西×東京</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block video-block">関西4+関東3</div>
+      <div class="tcell block video-block">関東5+関西2</div>
+      <div class="tcell block video-block"></div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">🎬 Video｜北海道/長野</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block video-block">関東2+関西1+北2+長2</div>
+      <div class="tcell block video-block"></div>
+      <div class="tcell block video-block">関東4+関西1+北1+長1</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+
+    <!-- Release -->
+    <div class="trow"><div class="trow-label" style="color:#2a3550">　</div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div><div class="tcell" style="background:none"></div></div>
+
+    <div class="trow">
+      <div class="trow-label">🚀 リリース</div>
+      <div class="tcell block milestone">東京ハーフ版</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block milestone">関西&amp;東京合併</div>
+      <div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block milestone">4エリア合冊</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block milestone">東京完全版 他</div>
+      <div class="tcell"></div>
+    </div>
+    <div class="trow">
+      <div class="trow-label">🎯 販売目標</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block release-block">関西1000冊</div>
+      <div class="tcell block release-block">↑11月初旬まで</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+      <div class="tcell block release-block">北/長1000冊</div>
+      <div class="tcell block release-block">↑2月初旬まで</div>
+      <div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div><div class="tcell"></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot guide-block"></div>ガイドブックチーム（通常）</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1a3a6b;border-left:2px solid #60a5fa"></div>GB 東京完全版 追加調査</div>
+    <div class="legend-item"><div class="legend-dot tour-block"></div>団体ツアーチーム</div>
+    <div class="legend-item"><div class="legend-dot video-block"></div>動画制作チーム</div>
+    <div class="legend-item"><div class="legend-dot milestone"></div>リリース</div>
+    <div class="legend-item"><div class="legend-dot release-block"></div>販売目標期間</div>
+  </div>
+</div>
+
+<!-- ===== BUDGET ===== -->
+<div id="panel-budget" class="panel">
+
+  <div class="note-box info">
+    <strong>📋 試算の前提</strong>
+    スタッフ：正社員6名（月給制）。月給は職種別に設定（下記スタッフ構成参照）。関西宿泊：社宅2室利用（光熱費・管理費のみ）、空き状況次第でビジネスホテル数泊あり。北海道・長野：マンスリー1拠点を全チームで時期をずらして使用。レンタカー：各地1ヶ月。印刷：外注（A5フルカラー）。機材：既存のため除外。
+  </div>
+
+  <div class="total-card">
+    <h3>TOTAL ESTIMATED BUDGET（年間）</h3>
+    <div class="total-amount">¥ 33,466,000 <span>〜 ¥ 36,000,000</span></div>
+    <div class="total-sub">人件費（¥28,756,000）＋ 制作経費（¥4,710,000） ／ 広告費別 ／ 消費税別</div>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <h4>人件費（年間）</h4>
+      <div class="big" style="color:#3b82f6">¥ 28,756,000</div>
+      <div class="sub-label">月給計182万円 × 12ヶ月 ＋ 社保（15%）＋ 賞与（夏冬各1ヶ月）</div>
+    </div>
+    <div class="summary-card">
+      <h4>制作経費（年間）</h4>
+      <div class="big" style="color:#f59e0b">¥ 4,710,000</div>
+      <div class="sub-label">交通・宿泊・レンタカー・印刷・ロケ費 合計（概算）</div>
+    </div>
+    <div class="summary-card">
+      <h4>広告・販促（推奨）</h4>
+      <div class="big" style="color:#ec4899">¥ 2,400,000+</div>
+      <div class="sub-label">SNS広告 月20〜30万円 × 10ヶ月（別途）</div>
+    </div>
+  </div>
+
+  <div class="budget-section-title">👤 人件費内訳（月給制 × 6名）</div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="budget-row"><span class="label">カメラマン兼ライター（GBチーム）</span><span class="amount blue">月給 ¥350,000</span></div>
+    <div class="budget-row"><span class="label">編集ディレクター（GBチーム）</span><span class="amount blue">月給 ¥300,000</span></div>
+    <div class="budget-row"><span class="label">旅程プランナー（Tourチーム）</span><span class="amount green">月給 ¥300,000</span></div>
+    <div class="budget-row"><span class="label">営業・手配担当（Tourチーム）</span><span class="amount green">月給 ¥270,000</span></div>
+    <div class="budget-row"><span class="label">動画クリエイター①（VideoチームA）</span><span class="amount yellow">月給 ¥320,000</span></div>
+    <div class="budget-row"><span class="label">動画クリエイター②（VideoチームB）</span><span class="amount yellow">月給 ¥280,000</span></div>
+    <div class="budget-row" style="border-top:1px solid #3b82f6;margin-top:8px;padding-top:10px">
+      <span class="label" style="color:#93c5fd;font-weight:700">月給合計（6名）</span>
+      <span class="amount blue" style="font-size:1rem">¥ 1,820,000 / 月</span>
+    </div>
+    <div class="budget-row">
+      <span class="label" style="color:#94a3b8">社会保険・厚生年金（会社負担 約15%）</span>
+      <span class="amount muted">¥ 273,000 / 月</span>
+    </div>
+    <div class="budget-row">
+      <span class="label" style="color:#93c5fd;font-weight:700">人件費合計（12ヶ月）</span>
+      <span class="amount blue" style="font-size:1rem">¥ 25,116,000</span>
+    </div>
+    <div class="budget-row">
+      <span class="label" style="color:#94a3b8">賞与（夏・冬 各1ヶ月分 × 6名）</span>
+      <span class="amount muted">¥ 3,640,000</span>
+    </div>
+    <div class="budget-row" style="border-top:2px solid #3b82f6;margin-top:8px;padding-top:12px">
+      <span class="label" style="color:#93c5fd;font-weight:700">人件費 総計</span>
+      <span class="amount blue" style="font-size:1.1rem">¥ 28,756,000</span>
+    </div>
+  </div>
+
+  <div class="budget-section-title">📍 東京エリア 経費</div>
+  <div class="budget-grid">
+    <div class="card">
+      <h3>GBチーム 東京（5〜7月）</h3>
+      <div class="budget-row"><span class="label">域内交通費（2名 × 20日）</span><span class="amount blue">¥ 80,000</span></div>
+      <div class="budget-row"><span class="label">取材・食費・雑費</span><span class="amount blue">¥ 50,000</span></div>
+      <div class="budget-row"><span class="label">撮影消耗品（メモリ等）</span><span class="amount blue">¥ 20,000</span></div>
+      <div class="budget-row" style="border-top:1px solid #3b82f6;padding-top:10px;margin-top:6px">
+        <span class="label" style="color:#93c5fd">小計</span><span class="amount blue">¥ 150,000</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Videoチーム 東京（5〜10月 約150日）</h3>
+      <div class="budget-row"><span class="label">域内交通費（2名 × 150日）</span><span class="amount yellow">¥ 200,000</span></div>
+      <div class="budget-row"><span class="label">ロケ小道具・入場料等</span><span class="amount yellow">¥ 150,000</span></div>
+      <div class="budget-row"><span class="label">編集ソフト・素材費</span><span class="amount yellow">¥ 60,000</span></div>
+      <div class="budget-row" style="border-top:1px solid #f59e0b;padding-top:10px;margin-top:6px">
+        <span class="label" style="color:#fcd34d">小計</span><span class="amount yellow">¥ 410,000</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="budget-section-title">📍 関西エリア 経費 <span class="saving-tag">社宅利用でコスト削減</span></div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="budget-row"><span class="label">往復交通費（新幹線 × 最大6名）</span><span class="amount blue">¥ 100,000</span></div>
+    <div class="budget-row"><span class="label">社宅2室 光熱費・管理費（20〜30日分）</span><span class="amount green">¥ 40,000</span></div>
+    <div class="budget-row"><span class="label">ビジネスホテル補填（満室時 1〜2泊 × 数名）</span><span class="amount blue">¥ 30,000</span></div>
+    <div class="budget-row"><span class="label">域内交通費（電車・バス・タクシー）</span><span class="amount blue">¥ 80,000</span></div>
+    <div class="budget-row"><span class="label">取材・食費・ロケ費（全チーム）</span><span class="amount blue">¥ 100,000</span></div>
+    <div class="budget-row" style="border-top:1px solid #3b82f6;padding-top:10px;margin-top:6px">
+      <span class="label" style="color:#93c5fd;font-weight:700">関西 経費 小計</span><span class="amount blue" style="font-size:1rem">¥ 350,000</span>
+    </div>
+    <div class="budget-row">
+      <span class="label" style="color:#6ee7b7">💡 もし全員ホテル宿泊だった場合（参考）</span>
+      <span class="amount muted">▲ +約50万円</span>
+    </div>
+  </div>
+
+  <div class="budget-section-title">📍 北海道 経費（全チーム 6名 10日間）</div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="budget-row"><span class="label">往復航空券（6名 × 往復 ¥30,000〜40,000）</span><span class="amount blue">¥ 220,000</span></div>
+    <div class="budget-row"><span class="label">マンスリーマンション（1ヶ月 / 全チーム共有）</span><span class="amount yellow">¥ 100,000</span></div>
+    <div class="budget-row"><span class="label">レンタカー（1ヶ月 / SUV or ミニバン）</span><span class="amount yellow">¥ 90,000</span></div>
+    <div class="budget-row"><span class="label">ガソリン・駐車場・有料道路</span><span class="amount blue">¥ 40,000</span></div>
+    <div class="budget-row"><span class="label">食費・取材・ロケ費（6名 × 10日）</span><span class="amount blue">¥ 90,000</span></div>
+    <div class="budget-row" style="border-top:1px solid #3b82f6;padding-top:10px;margin-top:6px">
+      <span class="label" style="color:#93c5fd;font-weight:700">北海道 経費 小計</span><span class="amount blue" style="font-size:1rem">¥ 540,000</span>
+    </div>
+  </div>
+
+  <div class="budget-section-title">📍 長野 経費（全チーム 6名 10日間）</div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="budget-row"><span class="label">往復交通費（新幹線 6名 × 往復 ¥15,000〜）</span><span class="amount blue">¥ 110,000</span></div>
+    <div class="budget-row"><span class="label">マンスリーマンション（1ヶ月 / 全チーム共有）</span><span class="amount yellow">¥ 80,000</span></div>
+    <div class="budget-row"><span class="label">レンタカー（1ヶ月 / SUV or ミニバン）</span><span class="amount yellow">¥ 70,000</span></div>
+    <div class="budget-row"><span class="label">ガソリン・駐車場・有料道路</span><span class="amount blue">¥ 30,000</span></div>
+    <div class="budget-row"><span class="label">食費・取材・ロケ費（6名 × 10日）</span><span class="amount blue">¥ 70,000</span></div>
+    <div class="budget-row" style="border-top:1px solid #3b82f6;padding-top:10px;margin-top:6px">
+      <span class="label" style="color:#93c5fd;font-weight:700">長野 経費 小計</span><span class="amount blue" style="font-size:1rem">¥ 360,000</span>
+    </div>
+  </div>
+
+  <div class="budget-section-title">📖 ガイドブック 印刷費</div>
+  <div class="card" style="margin-bottom:20px">
+    <div class="budget-row"><span class="label">東京ハーフ版 1,000冊（A5/40P フルカラー）</span><span class="amount blue">¥ 400,000</span></div>
+    <div class="budget-row"><span class="label">関西&amp;東京合併号 1,000冊（A5/60P）</span><span class="amount blue">¥ 550,000</span></div>
+    <div class="budget-row"><span class="label">4エリア合冊 1,500冊（A5/100P）</span><span class="amount blue">¥ 1,050,000</span></div>
+    <div class="budget-row"><span class="label">東京完全版 他 1,500冊（A5/80P）</span><span class="amount blue">¥ 900,000</span></div>
+    <div class="budget-row" style="border-top:1px solid #3b82f6;padding-top:10px;margin-top:6px">
+      <span class="label" style="color:#93c5fd;font-weight:700">印刷費 合計</span><span class="amount blue" style="font-size:1rem">¥ 2,900,000</span>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#ec4899;margin-bottom:20px">
+    <h3 style="color:#ec4899">広告・販促費（別途推奨）</h3>
+    <div class="budget-row"><span class="label">SNS広告（月20〜30万円 × 10ヶ月）</span><span class="amount red">¥ 2,000,000〜3,000,000</span></div>
+    <div class="budget-row"><span class="label">LPページ制作（ツアー予約用）</span><span class="amount red">¥ 200,000〜400,000</span></div>
+    <div class="budget-row"><span class="label">ガイドブック販売手数料（EC等）</span><span class="amount red">¥ 200,000〜500,000</span></div>
+  </div>
+
+  <div class="note-box warn">
+    <strong>⚠️ 旅行業登録費用（要確認）</strong>
+    団体ツアーを有償催行する場合、旅行業法上の登録（第3種 or 地域限定旅行業）が必要な場合があります。登録申請費・弁護士費用・営業保証金（300万円〜）が別途発生する可能性があります。事前に旅行業法の専門家へ確認を強く推奨します。
+  </div>
+</div>
+
+<!-- ===== STAFF ===== -->
+<div id="panel-staff" class="panel">
+  <div class="note-box green">
+    <strong>✅ 雇用形態：正社員 / 月給制（6名）</strong>
+    全員正社員として採用。社会保険・厚生年金・有給休暇を付与。遠征期間中は出張手当（日当）を別途支給する設計を推奨します（モチベーション維持と経費精算の明確化のため）。
+  </div>
+
+  <table class="staff-table">
+    <thead>
+      <tr>
+        <th>チーム</th>
+        <th>役職</th>
+        <th>主なスキル要件</th>
+        <th>月給（想定）</th>
+        <th>関西スタッフ活用</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="role-tag rt-guide">GB</span></td>
+        <td>カメラマン<br>兼ライター</td>
+        <td>写真撮影（一眼レフ）、旅行記事執筆、ロケハン能力</td>
+        <td style="color:#93c5fd;font-family:'Space Mono',monospace">¥350,000</td>
+        <td>関西出身なら実家帰省で宿泊費削減 ✓</td>
+      </tr>
+      <tr>
+        <td><span class="role-tag rt-guide">GB</span></td>
+        <td>編集<br>ディレクター</td>
+        <td>InDesign/Illustrator、構成力、印刷入稿、校正</td>
+        <td style="color:#93c5fd;font-family:'Space Mono',monospace">¥300,000</td>
+        <td>東京ベースで構成・デザイン作業に集中可</td>
+      </tr>
+      <tr>
+        <td><span class="role-tag rt-tour">Tour</span></td>
+        <td>旅程<br>プランナー</td>
+        <td>観光地知識、行程設計、交渉力（施設・バス会社）</td>
+        <td style="color:#6ee7b7;font-family:'Space Mono',monospace">¥300,000</td>
+        <td>関西出身なら土地勘を活かした行程設計が強み</td>
+      </tr>
+      <tr>
+        <td><span class="role-tag rt-tour">Tour</span></td>
+        <td>営業・<br>手配担当</td>
+        <td>旅行手配スキル、法人営業、予約管理ツール操作</td>
+        <td style="color:#6ee7b7;font-family:'Space Mono',monospace">¥270,000</td>
+        <td>関西の宿・施設との交渉は現地出身者が有利</td>
+      </tr>
+      <tr>
+        <td><span class="role-tag rt-video">Video</span></td>
+        <td>動画<br>クリエイターA</td>
+        <td>縦型動画撮影、TikTok/Reels運用、SNSトレンド感度</td>
+        <td style="color:#fcd34d;font-family:'Space Mono',monospace">¥320,000</td>
+        <td>東京ベース。毎日投稿のメイン担当</td>
+      </tr>
+      <tr>
+        <td><span class="role-tag rt-video">Video</span></td>
+        <td>動画<br>クリエイターB</td>
+        <td>動画編集（CapCut/Premiere）、BGM選定、字幕制作</td>
+        <td style="color:#fcd34d;font-family:'Space Mono',monospace">¥280,000</td>
+        <td>撮影素材の編集・投稿管理サポート</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note-box pink">
+    <strong>⚡ 関西スタッフ活用の重要ポイント</strong>
+    関西出身スタッフが実家に帰省する形で撮影に参加する場合、<strong>宿泊費ゼロ</strong>で動けます。ただし「業務命令としての帰省」は就業規則上の出張扱いとして出張手当（日当3,000〜5,000円/日程度）を出すことを推奨。実家に帰ってもらっても交通費は支給すること。また、実家ではなく社宅から撮影する日との日程調整をあらかじめ決めておくとスムーズです。
+  </div>
+
+  <div class="note-box warn">
+    <strong>⚠️ 動画チームの負荷について（重要）</strong>
+    5〜10月の約150日間「毎日投稿」は2名体制では非常にタイトです。<br>
+    対策①：撮影ストックを前倒しで大量に作り、編集を分散する<br>
+    対策②：編集業務のみ月10〜20万円でクラウドソーシング外注（予備費として計上推奨）<br>
+    対策③：1日1本の投稿頻度を維持するため、短尺コンテンツ（15秒リポスト）も組み合わせる
+  </div>
+</div>
+
+<!-- ===== TEAMS ===== -->
+<div id="panel-teams" class="panel">
+  <div class="team-grid">
+    <div class="team-card guide">
+      <div class="team-name">📖 ガイドブック制作チーム</div>
+      <div class="team-members">2名：カメラマン兼ライター ＋ 編集ディレクター</div>
+      <div class="task-item">各エリアで現地調査・写真撮影（東京20日、関西20日、北海道10日、長野10日）</div>
+      <div class="task-item">撮影写真を48時間以内にクラウドへアップし他チームと共有</div>
+      <div class="task-item">写真選定・本文ライティング・ガイドブック構成の考案</div>
+      <div class="task-item">デザイン入稿データ（InDesign）制作・印刷会社との入稿・校正対応</div>
+      <div class="task-item">ECサイト登録・在庫管理・販売開始準備</div>
+    </div>
+    <div class="team-card tour">
+      <div class="team-name">🗺️ 団体ツアー制作チーム</div>
+      <div class="team-members">2名：旅程プランナー ＋ 営業・手配担当</div>
+      <div class="task-item">GBチームの写真を確認後、人気スポットを選定して行程を立案</div>
+      <div class="task-item">交通（バス・新幹線）・宿・施設の料金交渉と手配</div>
+      <div class="task-item">東京ツアー：7月後半〜宣伝開始、8月より動画との連動投稿</div>
+      <div class="task-item">最低催行人数・料金体系・キャンセルポリシーの設計</div>
+      <div class="task-item">ガイドブックとのセット販売企画・チラシ・予約LP制作</div>
+    </div>
+    <div class="team-card video">
+      <div class="team-name">🎬 動画制作チーム</div>
+      <div class="team-members">2名：動画クリエイターA（撮影）＋ クリエイターB（編集）</div>
+      <div class="task-item">東京：5月後半〜10月初旬 毎日投稿（縦型60秒未満）</div>
+      <div class="task-item">GBチームの写真を見て同スポットへ動画撮影に向かう</div>
+      <div class="task-item">TikTok / Instagram Reels / YouTube Shorts の3媒体並行運用</div>
+      <div class="task-item">ツアー宣伝動画（東京7月後半〜）を特別制作・配信</div>
+      <div class="task-item">各月の投稿プランに沿いエリア別コンテンツを計画的に制作</div>
+    </div>
+  </div>
+
+  <div class="note-box pink">
+    <strong>⚡ チーム間連携フロー（週次ルーティン）</strong>
+    <strong>月曜：</strong>GBチームが前週撮影分をクラウドアップ → Tour・Videoチームが閲覧し翌週スポットを確定<br>
+    <strong>水曜：</strong>全チームオンラインMTG（15分）進捗共有・ボトルネック解消<br>
+    <strong>金曜：</strong>各チームが週次レポート（投稿数・取材件数・進捗）を提出<br>
+    ツールは Notion（タスク管理）＋ Google Drive（素材共有）＋ Slack（日常連絡）を推奨
+  </div>
+</div>
+
+<!-- ===== CHECKLIST ===== -->
+<div id="panel-checklist" class="panel">
+  <div class="check-section">
+    <h3>🔴 CRITICAL — 5月後半スタート前に完了必須</h3>
+    <div class="check-item priority-high">
+      <input type="checkbox" id="c1"><label for="c1">
+        <div>スタッフ6名の採用確定と雇用契約締結</div>
+        <div class="sub">役割・月給・出張規定・出張手当を明記。関西出身スタッフは実家帰省ルールを就業規則に追加</div>
+      </label>
+    </div>
+    <div class="check-item priority-high">
+      <input type="checkbox" id="c2"><label for="c2">
+        <div>旅行業登録の要否を法律専門家に確認（最重要）</div>
+        <div class="sub">有償ツアー催行には第3種旅行業 or 地域限定旅行業登録が必要な場合あり。営業保証金300万円〜が別途必要</div>
+      </label>
+    </div>
+    <div class="check-item priority-high">
+      <input type="checkbox" id="c3"><label for="c3">
+        <div>印刷会社の選定と仕様・価格の確定</div>
+        <div class="sub">A5フルカラー、部数別単価、入稿締切を確認。5月リリースから逆算すると4月中には発注先を決定</div>
+      </label>
+    </div>
+    <div class="check-item priority-high">
+      <input type="checkbox" id="c4"><label for="c4">
+        <div>SNS3媒体アカウント開設・ブランドトーン統一</div>
+        <div class="sub">TikTok / Instagram / YouTube Shorts。プロフ画像・ bio・ハッシュタグ戦略を統一</div>
+      </label>
+    </div>
+    <div class="check-item priority-high">
+      <input type="checkbox" id="c5"><label for="c5">
+        <div>クラウドストレージ・プロジェクト管理ツールの整備</div>
+        <div class="sub">Google Drive（素材共有）+ Notion（タスク）+ Slack（連絡）。権限設定とフォルダ構成を統一</div>
+      </label>
+    </div>
+    <div class="check-item priority-high">
+      <input type="checkbox" id="c6"><label for="c6">
+        <div>関西社宅2室の利用スケジュールと管理担当を確定</div>
+        <div class="sub">どのチームがいつ使うか事前に割り振り。満室時のビジネスホテル候補を2〜3件ピックアップ</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="check-section">
+    <h3>🟡 IMPORTANT — 6月末までに</h3>
+    <div class="check-item priority-mid">
+      <input type="checkbox" id="c7"><label for="c7">
+        <div>ガイドブックのデザインテンプレート制作</div>
+        <div class="sub">表紙・中面レイアウトをInDesignで統一。フォント・配色・写真配置のガイドライン化</div>
+      </label>
+    </div>
+    <div class="check-item priority-mid">
+      <input type="checkbox" id="c8"><label for="c8">
+        <div>動画投稿フォーマットの統一ルール策定</div>
+        <div class="sub">縦型9:16 / 60秒未満 / 解像度 / テロップデザイン / BGMリスト / ハッシュタグセット</div>
+      </label>
+    </div>
+    <div class="check-item priority-mid">
+      <input type="checkbox" id="c9"><label for="c9">
+        <div>東京ツアーの行程草案・料金体系の初稿</div>
+        <div class="sub">7月後半〜宣伝開始に向けてTourチームが6月中に叩き台を作成</div>
+      </label>
+    </div>
+    <div class="check-item priority-mid">
+      <input type="checkbox" id="c10"><label for="c10">
+        <div>北海道・長野のマンスリー物件候補をリサーチ</div>
+        <div class="sub">6名が使えるスペース。撮影エリアへのアクセス・駐車場の有無を確認</div>
+      </label>
+    </div>
+    <div class="check-item priority-mid">
+      <input type="checkbox" id="c11"><label for="c11">
+        <div>ガイドブック販売チャネルの確定（EC / 書店 / ツアーセット）</div>
+        <div class="sub">自社ECなら決済・配送手配も合わせて準備。10月中旬の関西版発売から逆算</div>
+      </label>
+    </div>
+  </div>
+
+  <div class="check-section">
+    <h3>⚪ NICE TO HAVE</h3>
+    <div class="check-item priority-low">
+      <input type="checkbox" id="c12"><label for="c12">
+        <div>施設・人物撮影の著作権・肖像権処理フローの確立</div>
+        <div class="sub">撮影許可申請テンプレ・同意書を事前に用意。特に観光施設・神社仏閣は要確認</div>
+      </label>
+    </div>
+    <div class="check-item priority-low">
+      <input type="checkbox" id="c13"><label for="c13">
+        <div>メディア・インフルエンサーへの事前アプローチ</div>
+        <div class="sub">ガイドブック発売前のPR戦略。フォロワー数と初速を上げるために早めに接触</div>
+      </label>
+    </div>
+    <div class="check-item priority-low">
+      <input type="checkbox" id="c14"><label for="c14">
+        <div>出張手当・経費精算ルールの明文化</div>
+        <div class="sub">日当・交通費・食費の上限と申請フローを就業規則または規程に明記</div>
+      </label>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPanel(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
